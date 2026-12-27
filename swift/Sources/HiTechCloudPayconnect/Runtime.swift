@@ -20,9 +20,9 @@ public enum SDKInfo {
     /// Environment variable holding the API secret.
     public static let envSecret = "HITECHCLOUD_PAYCONNECT_SECRET"
     /// SDK version.
-    public static let version = "0.2.0"
+    public static let version = "0.2.1"
     /// Default User-Agent.
-    public static let userAgent = "hitechcloud-payconnect-swift/0.2.0"
+    public static let userAgent = "hitechcloud-payconnect-swift/0.2.1"
 }
 
 /// Request handed to an ``HTTPTransport``.

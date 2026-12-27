@@ -7,7 +7,7 @@
 
 Create VietQR payment orders and reconcile bank transfers into your own bank account. Reconciliation software only: money goes straight to your company's account; HiTechCloud does not hold, transfer or collect funds.
 
-Official SDKs for **HiTechCloud Pay Connect** in 8 languages: TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust. 7 endpoints in 3 groups, all generated from one manifest so every language behaves the same.
+Official SDKs for **HiTechCloud Pay Connect** in 11 languages: TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart. 7 endpoints in 3 groups, all generated from one manifest so every language behaves the same.
 
 | | |
 |---|---|
@@ -34,18 +34,21 @@ Every option can also be passed to the client constructor. Requests time out aft
 
 ## Install
 
-Packages are built and attached to every [GitHub release](https://github.com/hitechcloudvn/hitechcloud-payconnect-sdk/releases); PHP packages are on Packagist and Rust crates on crates.io; publishing to npm, PyPI, Maven Central, NuGet and RubyGems is prepared and switches on once those registry tokens are configured.
+Packages are built and attached to every [GitHub release](https://github.com/hitechcloudvn/hitechcloud-payconnect-sdk/releases); PHP packages are on Packagist, Rust crates on crates.io, Kotlin artifacts on GitHub Packages, and the Swift package is used straight from the git tag; publishing to npm, PyPI, Maven Central, NuGet, RubyGems and pub.dev is prepared and switches on once those registry accounts are configured.
 
 | Language | Install |
 |---|---|
-| TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-payconnect-sdk/releases/download/v0.1.0/hitechcloud-payconnect-0.1.0.tgz` |
-| Python 3.10+ | `pip install "hitechcloud-payconnect @ git+https://github.com/hitechcloudvn/hitechcloud-payconnect-sdk@v0.1.0#subdirectory=python"` |
-| Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-payconnect-sdk/go@v0.1.0` |
+| TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-payconnect-sdk/releases/download/v0.2.0/hitechcloud-payconnect-0.2.0.tgz` |
+| Python 3.10+ | `pip install "hitechcloud-payconnect @ git+https://github.com/hitechcloudvn/hitechcloud-payconnect-sdk@v0.2.0#subdirectory=python"` |
+| Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-payconnect-sdk/go@v0.2.0` |
 | PHP 8.1+ | `composer require hitechcloud/payconnect-sdk` ([Packagist](https://packagist.org/packages/hitechcloud/payconnect-sdk)) |
-| Java 17+ | download `hitechcloud-payconnect-0.1.0.jar` from the release (Maven `vn.hitechcloud:hitechcloud-payconnect:0.1.0` once published) |
-| C# / .NET 8 | download `HiTechCloud.Payconnect.0.1.0.nupkg` from the release (`dotnet add package HiTechCloud.Payconnect` once published) |
-| Ruby 3.1+ | `gem "hitechcloud-payconnect", git: "https://github.com/hitechcloudvn/hitechcloud-payconnect-sdk", tag: "v0.1.0", glob: "ruby/*.gemspec"` |
+| Java 17+ | download `hitechcloud-payconnect-0.2.0.jar` from the release (Maven `vn.hitechcloud:hitechcloud-payconnect:0.2.0` once published) |
+| C# / .NET 8 | download `HiTechCloud.Payconnect.0.2.0.nupkg` from the release (`dotnet add package HiTechCloud.Payconnect` once published) |
+| Ruby 3.1+ | `gem "hitechcloud-payconnect", git: "https://github.com/hitechcloudvn/hitechcloud-payconnect-sdk", tag: "v0.2.0", glob: "ruby/*.gemspec"` |
 | Rust (stable) | `cargo add hitechcloud-payconnect` ([crates.io](https://crates.io/crates/hitechcloud-payconnect)) |
+| Kotlin (JVM 8+, Android) | `implementation("vn.hitechcloud:hitechcloud-payconnect-kotlin:0.2.0")` from GitHub Packages ([setup](kotlin/README.md#install); Maven Central once published) |
+| Swift 5.9+ (iOS 15+, macOS 12+, Linux) | `.package(url: "https://github.com/hitechcloudvn/hitechcloud-payconnect-sdk.git", from: "0.2.0")`, product `HiTechCloudPayconnect` |
+| Dart 3.3+ / Flutter | `hitechcloud_payconnect: {git: {url: https://github.com/hitechcloudvn/hitechcloud-payconnect-sdk.git, path: dart, ref: v0.2.0}}` (`dart pub add hitechcloud_payconnect` once on pub.dev) |
 
 ## Quick start
 
@@ -74,7 +77,28 @@ client, err := payconnect.NewClient(payconnect.Options{}) // reads HITECHCLOUD_P
 result, err := client.Transactions.ListTransactions(ctx, nil)
 ```
 
-Every language folder ([`typescript/`](typescript/), [`python/`](python/), [`go/`](go/), [`php/`](php/), [`java/`](java/), [`csharp/`](csharp/), [`ruby/`](ruby/), [`rust/`](rust/)) has its own README, an example and tests.
+**Kotlin**
+
+```kotlin
+val client = Payconnect() // reads HITECHCLOUD_PAYCONNECT_*
+val result = client.transactions.listTransactions() // suspend
+```
+
+**Swift**
+
+```swift
+let client = try Payconnect() // reads HITECHCLOUD_PAYCONNECT_*
+let result = try await client.transactions.listTransactions()
+```
+
+**Dart / Flutter**
+
+```dart
+final client = Payconnect(); // reads HITECHCLOUD_PAYCONNECT_*
+final result = await client.transactions.listTransactions();
+```
+
+Every language folder ([`typescript/`](typescript/), [`python/`](python/), [`go/`](go/), [`php/`](php/), [`java/`](java/), [`csharp/`](csharp/), [`ruby/`](ruby/), [`rust/`](rust/), [`kotlin/`](kotlin/), [`swift/`](swift/), [`dart/`](dart/)) has its own README, an example and tests.
 
 ## Endpoints
 

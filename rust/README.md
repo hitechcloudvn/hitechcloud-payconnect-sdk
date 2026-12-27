@@ -4,7 +4,7 @@ Official Rust SDK for HiTechCloud Pay Connect. Async (Tokio + reqwest with rustl
 
 ```toml
 [dependencies]
-hitechcloud-payconnect = "0.1"
+hitechcloud-payconnect = "0.2"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 

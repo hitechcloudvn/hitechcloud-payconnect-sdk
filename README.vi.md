@@ -37,7 +37,7 @@ Gói được build và đính kèm trong từng [GitHub release](https://github
 | Ngôn ngữ | Cài đặt |
 |---|---|
 | TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-payconnect-sdk/releases/download/v0.1.0/hitechcloud-payconnect-0.1.0.tgz` |
-| Python 3.9+ | `pip install "hitechcloud-payconnect @ git+https://github.com/hitechcloudvn/hitechcloud-payconnect-sdk@v0.1.0#subdirectory=python"` |
+| Python 3.10+ | `pip install "hitechcloud-payconnect @ git+https://github.com/hitechcloudvn/hitechcloud-payconnect-sdk@v0.1.0#subdirectory=python"` |
 | Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-payconnect-sdk/go@v0.1.0` |
 | PHP 8.1+ | thêm `{"type": "vcs", "url": "https://github.com/hitechcloudvn/hitechcloud-payconnect-sdk"}` vào `repositories`, rồi `composer require hitechcloud/payconnect-sdk:^0.1` |
 | Java 17+ | tải `hitechcloud-payconnect-0.1.0.jar` trong release (Maven `vn.hitechcloud:hitechcloud-payconnect:0.1.0` khi đã đăng) |

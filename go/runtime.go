@@ -37,7 +37,7 @@ const (
 	EnvKey    = "HITECHCLOUD_PAYCONNECT_KEY"
 	EnvSecret = "HITECHCLOUD_PAYCONNECT_SECRET"
 	// Version of this SDK.
-	Version = "0.2.0"
+	Version = "0.2.1"
 	// UserAgent sent with every request.
 	UserAgent = "hitechcloud-payconnect-go/" + Version
 )

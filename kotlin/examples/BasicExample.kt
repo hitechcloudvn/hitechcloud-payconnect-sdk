@@ -1,5 +1,5 @@
 // Example: credentials come from HITECHCLOUD_PAYCONNECT_KEY / HITECHCLOUD_PAYCONNECT_SECRET.
-// Run from your own project with the dependency vn.hitechcloud:hitechcloud-payconnect-kotlin:0.2.0.
+// Run from your own project with the dependency vn.hitechcloud:hitechcloud-payconnect-kotlin:0.2.1.
 package vn.hitechcloud.kotlin.payconnect.examples
 
 import kotlinx.coroutines.runBlocking

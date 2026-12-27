@@ -1,0 +1,238 @@
+{
+  "key": "payconnect",
+  "title": "HiTechCloud Pay Connect",
+  "summary_en": "Create VietQR payment orders and reconcile bank transfers into your own bank account. Reconciliation software only: money goes straight to your company's account; HiTechCloud does not hold, transfer or collect funds.",
+  "summary_vi": "Tạo đơn thanh toán VietQR và đối soát chuyển khoản vào tài khoản ngân hàng của chính bạn. Chỉ là phần mềm đối soát: tiền vào thẳng tài khoản doanh nghiệp bạn; HiTechCloud không giữ, không chuyển, không thu hộ tiền.",
+  "products": [
+    "/giai-phap-hitechcloud-pay"
+  ],
+  "portal": "https://payconnect.hitechcloud.vn",
+  "docs": "https://developers.hitechcloud.vn/tai-lieu/giai-phap-hitechcloud-pay",
+  "base_url": "https://payconnect-api.hitechcloud.vn/v1",
+  "env_prefix": "HITECHCLOUD_PAYCONNECT",
+  "auth": {
+    "type": "hmac",
+    "key_header": "X-PayConnect-Key",
+    "timestamp_header": "X-PayConnect-Timestamp",
+    "nonce_header": "X-PayConnect-Nonce",
+    "signature_header": "X-PayConnect-Signature",
+    "path_includes_base_path": true,
+    "timestamp_unit": "s",
+    "signature_encoding": "hex",
+    "canonical": "METHOD\\nREQUEST_TARGET\\nTS\\nNONCE\\nSHA256HEX(BODY)",
+    "canonical_notes": "HMAC-SHA256, key = UTF-8 bytes of the secret string sk_… (not decoded). REQUEST_TARGET is the raw request target as sent: path including /v1 plus '?' and raw query only when present (no sorting/re-encoding). TS = unix seconds, ±300 s. NONCE: server lowercases it, then requires ^[0-9a-f]{32,64}$ and signs the lowercased value — always generate lowercase hex (32–64 chars). Replay: nonce remembered per key until TS+600 s. SHA256HEX(BODY) = lowercase hex SHA-256 of raw body bytes. Signature compared case-insensitively; send lowercase hex.",
+    "key_hint": "pk_<base64url> (key id) + sk_<base64url> secret (shown once)"
+  },
+  "idempotency_header": null,
+  "error_format": "{\"ok\":false,\"error\":\"<code>\"}",
+  "response_envelope": "{\"ok\":true,\"data\":<object>}",
+  "endpoints": [
+    {
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "amount",
+          "type": "integer",
+          "required": true,
+          "description": "VND, integer 1000–50000000000 (booleans/floats rejected)"
+        },
+        {
+          "name": "order_ref",
+          "type": "string",
+          "required": true,
+          "description": "Your unique order reference, ^[A-Za-z0-9._:/-]{1,64}$; duplicate → 409 order_ref_exists"
+        },
+        {
+          "name": "note",
+          "type": "string",
+          "required": false,
+          "description": "Extra transfer note, ^[A-Za-z0-9 ]{0,10}$"
+        },
+        {
+          "name": "account_id",
+          "type": "integer",
+          "required": false,
+          "description": "Receiving account id (default: first active account)"
+        },
+        {
+          "name": "expires_in_minutes",
+          "type": "integer",
+          "required": false,
+          "description": "5–10080, default 30"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "requires_idempotency_key": false,
+      "dangerous": false,
+      "id": "createOrder",
+      "group": "orders",
+      "method": "POST",
+      "path": "/orders",
+      "summary_en": "Create a pending order with its VietQR (includes qr_png_base64).",
+      "summary_vi": "Tạo đơn chờ thanh toán kèm VietQR (có qr_png_base64).",
+      "errors": [
+        "422 invalid_amount",
+        "422 invalid_order_ref",
+        "422 invalid_note",
+        "422 no_receiving_account",
+        "422 invalid_expiry",
+        "409 order_ref_exists",
+        "409 service_suspended"
+      ]
+    },
+    {
+      "query": [
+        {
+          "name": "order_ref",
+          "required": true,
+          "type": "string",
+          "description": "Your order reference (404 if not found)"
+        }
+      ],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false,
+      "id": "getOrderByRef",
+      "group": "orders",
+      "method": "GET",
+      "path": "/orders",
+      "summary_en": "Find an order by your order_ref.",
+      "summary_vi": "Tìm đơn theo order_ref của bạn."
+    },
+    {
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false,
+      "id": "getOrder",
+      "group": "orders",
+      "method": "GET",
+      "path": "/orders/{id}",
+      "summary_en": "Order details (status pending|paid|partial|overpaid|expired|cancelled, transfer info, qr_payload).",
+      "summary_vi": "Chi tiết đơn (trạng thái pending|paid|partial|overpaid|expired|cancelled, thông tin chuyển khoản, qr_payload).",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "integer"
+        }
+      ]
+    },
+    {
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false,
+      "id": "getOrderQr",
+      "group": "orders",
+      "method": "GET",
+      "path": "/orders/{id}/qr",
+      "summary_en": "Order details plus the VietQR image as qr_png_base64.",
+      "summary_vi": "Chi tiết đơn kèm ảnh VietQR qr_png_base64.",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "integer"
+        }
+      ]
+    },
+    {
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": false,
+      "requires_idempotency_key": false,
+      "dangerous": false,
+      "id": "cancelOrder",
+      "group": "orders",
+      "method": "POST",
+      "path": "/orders/{id}/cancel",
+      "summary_en": "Cancel a pending or expired order.",
+      "summary_vi": "Huỷ đơn đang chờ hoặc đã hết hạn.",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "integer"
+        }
+      ],
+      "errors": [
+        "409 order_not_cancellable",
+        "409 service_suspended",
+        "404 not_found"
+      ]
+    },
+    {
+      "query": [
+        {
+          "name": "after_id",
+          "required": false,
+          "type": "integer",
+          "description": "Return transactions with id > after_id in ascending order"
+        }
+      ],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false,
+      "id": "listTransactions",
+      "group": "transactions",
+      "method": "GET",
+      "path": "/transactions",
+      "summary_en": "Reconciled bank transactions, 100 per call: newest first, or ascending after after_id.",
+      "summary_vi": "Giao dịch đã đối soát, 100 dòng mỗi lần: mới nhất trước, hoặc tăng dần sau after_id."
+    },
+    {
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false,
+      "id": "listBanks",
+      "group": "banks",
+      "method": "GET",
+      "path": "/banks",
+      "summary_en": "Supported banks [{bin, name}].",
+      "summary_vi": "Danh sách ngân hàng [{bin, name}]."
+    }
+  ],
+  "webhook": {
+    "events": [
+      "order.paid",
+      "order.partial",
+      "order.overpaid",
+      "transaction.review",
+      "ping"
+    ],
+    "signature_header": "X-PayConnect-Signature",
+    "timestamp_header": "X-PayConnect-Timestamp",
+    "scheme": "hmac_ts_dot_body_hex",
+    "scheme_notes": "hex(HMAC-SHA256(key=UTF-8 bytes of the webhook secret whsec_…, msg = TS + '.' + raw body)). TS is the unix-seconds send time of THIS attempt (re-signed on every retry). Body = compact JSON (separators ',' ':', UTF-8, non-ASCII not escaped) stored at enqueue time. 'ping' is sent only by the portal's test button. The sender enforces no tolerance; 300 s is recommended (same as the API).",
+    "tolerance_seconds": 300,
+    "extra_headers": [
+      "X-PayConnect-Event",
+      "X-PayConnect-Delivery"
+    ],
+    "content_type": "application/json",
+    "user_agent": "HiTechCloud-PayConnect/1.0",
+    "payload_shape": "{event, service_id, created_at (unix s), data}; order.* → data {order:{id,order_ref,reference,amount,paid_amount,status}, transaction:{id,amount,occurred_at}}; transaction.review → data {transaction, reason: no_reference|ambiguous_reference} or (late/cancelled payment) {order, transaction}; ping → data {}",
+    "delivery": "HTTPS only, ports 443/8443, public addresses only. Any 2xx = delivered. Up to 8 attempts, backoff 60, 300, 900, 3600, 10800, 21600, 43200 s. X-PayConnect-Delivery is the delivery id, constant across retries (use it to de-duplicate)."
+  },
+  "rate_limits_en": "Default plan: 60 API requests/min per key (ceiling 1200), 1,000 orders/month, 2 keys, 2 webhooks, 2 receiving accounts. Edge: 10 req/s per IP (burst 20). Request body ≤ 64,000 bytes.",
+  "rate_limits_vi": "Gói mặc định: 60 yêu cầu/phút mỗi khoá (trần 1200), 1.000 đơn/tháng, 2 khoá, 2 webhook, 2 tài khoản nhận. Biên: 10 yêu cầu/giây/IP (burst 20). Thân ≤ 64.000 byte.",
+  "sandbox": false
+}

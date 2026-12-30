@@ -1,34 +1,32 @@
-> [English](README.md) | **Tiếng Việt**
+<p align="center"><img src="docs/presentation/images/banner-vi.png" alt="SDK HiTechCloud Pay Connect: Tạo đơn VietQR và đối soát chuyển khoản bằng 11 ngôn ngữ"></p>
 
 # SDK HiTechCloud Pay Connect
+
+[English](README.md) · **Tiếng Việt**
+
+Bộ thư viện gọi HiTechCloud Pay Connect, phần mềm đối soát khớp tiền chuyển khoản với đơn hàng của bạn. Dành cho cửa hàng và phần mềm nhận chuyển khoản vào tài khoản của chính mình. HiTechCloud không giữ, không chuyển, không thu hộ tiền. Bạn cần khoá API kèm secret ký và tài khoản ngân hàng đã kết nối.
+
+**Showcase**: [tính năng, luồng xử lý, thành phần](docs/presentation/SHOWCASE.vi.md) · **Bài giới thiệu**: [PowerPoint](docs/presentation/hitechcloud-payconnect-sdk-vi.pptx), [PDF](docs/presentation/hitechcloud-payconnect-sdk-vi.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-vi.png" alt="Từ mã QR đến đơn đã khớp: Đơn kèm VietQR; Tìm theo mã của bạn; Giao dịch; Webhook có ký; Một API, 11 ngôn ngữ; Tự ký yêu cầu"></p>
+
+## Cách hoạt động
+
+<p align="center"><img src="docs/presentation/images/flow-vi.png" alt="Tạo đơn → Hiện mã QR → Tiền về → Webhook"></p>
+
+## Thông tin nhanh
 
 [![CI](https://github.com/hitechcloudvn/hitechcloud-payconnect-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-payconnect-sdk/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Tạo đơn thanh toán VietQR và đối soát chuyển khoản vào tài khoản ngân hàng của chính bạn. Chỉ là phần mềm đối soát: tiền vào thẳng tài khoản doanh nghiệp bạn; HiTechCloud không giữ, không chuyển, không thu hộ tiền.
-
-Bộ SDK chính thức cho **HiTechCloud Pay Connect** bằng 11 ngôn ngữ: TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart. Gồm 7 endpoint trong 3 nhóm, sinh từ cùng một manifest nên mọi ngôn ngữ hoạt động giống nhau.
-
-| | |
-|---|---|
+| Mục | Giá trị |
+| --- | --- |
 | URL gốc của API | `https://payconnect-api.hitechcloud.vn/v1` |
 | Xác thực | Chữ ký HMAC-SHA256 trên từng yêu cầu (`X-PayConnect-Key`, `X-PayConnect-Timestamp`, `X-PayConnect-Nonce`, `X-PayConnect-Signature`) |
 | Cổng quản lý (tạo khoá, cấu hình) | <https://payconnect.hitechcloud.vn> |
 | Tài liệu | <https://developers.hitechcloud.vn/tai-lieu/giai-phap-hitechcloud-pay> |
 | Sản phẩm | [/giai-phap-hitechcloud-pay](https://hitechcloud.vn/giai-phap-hitechcloud-pay) |
 | Package Laravel | [hitechcloudvn/hitechcloud-payconnect-laravel](https://github.com/hitechcloudvn/hitechcloud-payconnect-laravel) |
-
-## Cấu hình
-
-| Biến môi trường | Ý nghĩa |
-|---|---|
-| `HITECHCLOUD_PAYCONNECT_URL` | URL gốc (mặc định `https://payconnect-api.hitechcloud.vn/v1`) |
-| `HITECHCLOUD_PAYCONNECT_KEY` | Khoá API (pk_<base64url> (key id) + sk_<base64url> secret (shown once)) |
-| `HITECHCLOUD_PAYCONNECT_SECRET` | Secret dùng để ký yêu cầu (không bao giờ gửi đi) |
-
-Mọi tuỳ chọn đều truyền được vào hàm tạo client. Mỗi yêu cầu hết hạn sau 30 giây. SDK thử lại tối đa 3 lần: `429` với mọi phương thức, `502`/`503`/`504` hoặc lỗi mạng chỉ với yêu cầu idempotent (GET hoặc lời gọi được đánh dấu idempotent); tôn trọng `Retry-After`, nếu không có thì backoff mũ kèm jitter; nếu máy chủ yêu cầu chờ quá 30 giây thì trả lỗi ngay.
-
-**Ký yêu cầu.** Mỗi lần gửi (kể cả thử lại) dùng timestamp mới và nonce ngẫu nhiên 32 ký tự hex; chữ ký là HMAC-SHA256 dạng hex chữ thường, khoá bằng secret, trên chuỗi `METHOD\nTARGET\nTIMESTAMP\nNONCE\nBODY_SHA256`; TARGET là đường dẫn gồm cả `/v1` cộng `?query` nếu có, BODY_SHA256 là SHA-256 hex của đúng các byte thân yêu cầu. Máy chủ cho lệch giờ ±5 phút và từ chối nonce dùng lại.
 
 ## Cài đặt
 
@@ -48,7 +46,69 @@ Gói được build và đính kèm trong từng [GitHub release](https://github
 | Swift 5.9+ (iOS 15+, macOS 12+, Linux) | `.package(url: "https://github.com/hitechcloudvn/hitechcloud-payconnect-sdk.git", from: "0.2.1")`, product `HiTechCloudPayconnect` |
 | Dart 3.3+ / Flutter | `hitechcloud_payconnect: {git: {url: https://github.com/hitechcloudvn/hitechcloud-payconnect-sdk.git, path: dart, ref: v0.2.1}}` (`dart pub add hitechcloud_payconnect` khi đã lên pub.dev) |
 
-Ví dụ nhanh cho từng ngôn ngữ có trong [README.md](README.md#quick-start) và thư mục `examples/` của mỗi ngôn ngữ.
+## Bắt đầu nhanh
+
+**TypeScript**
+
+```ts
+import { Payconnect } from "hitechcloud-payconnect";
+
+const client = new Payconnect({ apiKey: process.env.HITECHCLOUD_PAYCONNECT_KEY, apiSecret: process.env.HITECHCLOUD_PAYCONNECT_SECRET });
+const result = await client.transactions.listTransactions();
+```
+
+**Python**
+
+```python
+from hitechcloud_payconnect import Payconnect
+
+client = Payconnect()  # đọc HITECHCLOUD_PAYCONNECT_* từ biến môi trường
+result = client.transactions.list_transactions()
+```
+
+**Go**
+
+```go
+client, err := payconnect.NewClient(payconnect.Options{}) // đọc HITECHCLOUD_PAYCONNECT_*
+result, err := client.Transactions.ListTransactions(ctx, nil)
+```
+
+**Kotlin**
+
+```kotlin
+val client = Payconnect() // đọc HITECHCLOUD_PAYCONNECT_*
+val result = client.transactions.listTransactions() // suspend
+```
+
+**Swift**
+
+```swift
+let client = try Payconnect() // đọc HITECHCLOUD_PAYCONNECT_*
+let result = try await client.transactions.listTransactions()
+```
+
+**Dart / Flutter**
+
+```dart
+final client = Payconnect(); // đọc HITECHCLOUD_PAYCONNECT_*
+final result = await client.transactions.listTransactions();
+```
+
+Mỗi thư mục ngôn ngữ ([`typescript/`](typescript/), [`python/`](python/), [`go/`](go/), [`php/`](php/), [`java/`](java/), [`csharp/`](csharp/), [`ruby/`](ruby/), [`rust/`](rust/), [`kotlin/`](kotlin/), [`swift/`](swift/), [`dart/`](dart/)) có README riêng, một ví dụ và bộ kiểm thử.
+
+## Cấu hình
+
+| Biến môi trường | Ý nghĩa |
+|---|---|
+| `HITECHCLOUD_PAYCONNECT_URL` | URL gốc (mặc định `https://payconnect-api.hitechcloud.vn/v1`) |
+| `HITECHCLOUD_PAYCONNECT_KEY` | Khoá API: mã khoá `pk_…`; secret `sk_…` chỉ hiện một lần |
+| `HITECHCLOUD_PAYCONNECT_SECRET` | Secret dùng để ký yêu cầu (không bao giờ gửi đi) |
+
+Mọi tuỳ chọn đều truyền được vào hàm tạo client. Mỗi yêu cầu hết hạn sau 30 giây. SDK thử lại tối đa 3 lần: `429` với mọi phương thức, `502`/`503`/`504` hoặc lỗi mạng chỉ với yêu cầu idempotent (GET hoặc lời gọi được đánh dấu idempotent); tôn trọng `Retry-After`, nếu không có thì backoff mũ kèm jitter; nếu máy chủ yêu cầu chờ quá 30 giây thì trả lỗi ngay.
+
+**Ký yêu cầu.** Mỗi lần gửi (kể cả thử lại) dùng timestamp mới và nonce ngẫu nhiên 32 ký tự hex; chữ ký là HMAC-SHA256 dạng hex chữ thường, khoá bằng secret, trên chuỗi `METHOD\nTARGET\nTIMESTAMP\nNONCE\nBODY_SHA256`; TARGET là đường dẫn gồm cả `/v1` cộng `?query` nếu có, BODY_SHA256 là SHA-256 hex của đúng các byte thân yêu cầu. Máy chủ cho lệch giờ ±5 phút và từ chối nonce dùng lại.
+
+> Danh sách IP của khoá là tuỳ chọn (để trống nghĩa là mọi IP) và được kiểm tra trước chữ ký (`403 source_not_allowed`). Lỗi khác: `401` với `unknown_key`, `stale_timestamp`, `bad_nonce`, `bad_signature` hoặc `replayed_nonce`, và `429 rate_limited`.
 
 ## Danh sách endpoint
 
@@ -72,7 +132,7 @@ Sự kiện: `order.paid`, `order.partial`, `order.overpaid`, `transaction.revie
 
 ## Lỗi
 
-Lỗi HTTP được ném thành lỗi có kiểu, mang `status`, mã lỗi `code` trong thân phản hồi, `message`, `body` và header: xác thực (401), không đủ quyền (403), không tìm thấy (404), xung đột (409), dữ liệu không hợp lệ (400/422), vượt giới hạn (429, kèm `retryAfter`), lỗi máy chủ (5xx). Lỗi mạng và hết thời gian chờ là lỗi mạng.
+Lỗi HTTP được ném thành lỗi có kiểu, mang `status`, mã lỗi `code` trong thân phản hồi, `message`, `body` và header: xác thực (401), không đủ quyền (403), không tìm thấy (404), xung đột (409), dữ liệu không hợp lệ (400/422), vượt giới hạn (429, kèm `retryAfter`), lỗi máy chủ (5xx). Lỗi mạng và hết thời gian chờ là lỗi mạng. Dịch vụ trả lỗi ở dạng `{"ok":false,"error":"<code>"}`.
 
 ## Giới hạn
 
@@ -89,3 +149,7 @@ SDK được sinh bởi `hitechcloud-sdk-generator` từ [`sdk-manifest.json`](s
 ## Giấy phép
 
 [MIT](LICENSE)
+
+## Tài liệu dự án
+
+[Giấy phép](LICENSE) · [Chính sách bảo mật](SECURITY.md) · [Đóng góp](CONTRIBUTING.md) · [Quy tắc ứng xử](CODE_OF_CONDUCT.md) · [Hỗ trợ](SUPPORT.md) · [Nhật ký thay đổi](CHANGELOG.md)

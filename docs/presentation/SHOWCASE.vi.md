@@ -14,7 +14,6 @@ Tải về: [PowerPoint](hitechcloud-payconnect-sdk-vi.pptx) · [PDF](hitechclou
 | --- | --- |
 | Có người phải so sao kê với danh sách đơn hàng | Webhook order.paid có chữ ký báo đúng đơn đã khớp |
 | Người mua tự gõ số tiền và nội dung | Ảnh VietQR mang sẵn tài khoản, số tiền và nội dung |
-| Mỗi ngôn ngữ trong công ty lại phải viết một client riêng | Một manifest sinh ra 11 client cùng nhóm hàm, cùng cách hoạt động |
 | Mỗi script xử lý hết giờ và giới hạn tần suất một kiểu | Hết giờ sau 30 giây, thử lại tối đa 3 lần, lỗi có kiểu ở mọi ngôn ngữ |
 
 ## Từ mã QR đến đơn đã khớp

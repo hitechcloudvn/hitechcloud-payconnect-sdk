@@ -14,7 +14,6 @@ Download: [PowerPoint](hitechcloud-payconnect-sdk-en.pptx) · [PDF](hitechcloud-
 | --- | --- |
 | Someone compares the bank statement with the order list | A signed order.paid webhook arrives for the matched order |
 | Buyers type the amount and reference by hand | The VietQR image carries account, amount and content |
-| Each language in the company needs its own client code | One manifest generates 11 clients with the same groups and behaviour |
 | Timeouts and rate limits are handled differently in every script | 30 s timeout, up to 3 retries and typed errors in every language |
 
 ## From QR code to matched order

@@ -1,36 +1,32 @@
-> **English** | [Tiếng Việt](README.vi.md)
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="HiTechCloud Pay Connect SDK: VietQR payment orders and bank transfer reconciliation in 11 languages"></p>
 
 # HiTechCloud Pay Connect SDK
+
+**English** · [Tiếng Việt](README.vi.md)
+
+Client libraries for HiTechCloud Pay Connect, reconciliation software that matches incoming transfers with your orders. For shops and software that accept bank transfers into their own account. HiTechCloud does not hold, transfer or collect funds. You need an API key with a signing secret and a connected bank account.
+
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/hitechcloud-payconnect-sdk-en.pptx), [PDF](docs/presentation/hitechcloud-payconnect-sdk-en.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="From QR code to matched order: Order with VietQR; Find by your reference; Transactions; Signed webhooks; One API in 11 languages; Requests are signed for you"></p>
+
+## How it works
+
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="Create the order → Show the QR → Money arrives → Webhook"></p>
+
+## At a glance
 
 [![CI](https://github.com/hitechcloudvn/hitechcloud-payconnect-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-payconnect-sdk/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Create VietQR payment orders and reconcile bank transfers into your own bank account. Reconciliation software only: money goes straight to your company's account; HiTechCloud does not hold, transfer or collect funds.
-
-Official SDKs for **HiTechCloud Pay Connect** in 11 languages: TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart. 7 endpoints in 3 groups, all generated from one manifest so every language behaves the same.
-
-| | |
-|---|---|
+| Item | Value |
+| --- | --- |
 | API base URL | `https://payconnect-api.hitechcloud.vn/v1` |
 | Authentication | HMAC-SHA256 request signature (`X-PayConnect-Key`, `X-PayConnect-Timestamp`, `X-PayConnect-Nonce`, `X-PayConnect-Signature`) |
 | Portal (keys, settings) | <https://payconnect.hitechcloud.vn> |
 | Documentation | <https://developers.hitechcloud.vn/tai-lieu/giai-phap-hitechcloud-pay> |
 | Products | [/giai-phap-hitechcloud-pay](https://hitechcloud.vn/giai-phap-hitechcloud-pay) |
 | Laravel package | [hitechcloudvn/hitechcloud-payconnect-laravel](https://github.com/hitechcloudvn/hitechcloud-payconnect-laravel) |
-
-## Configuration
-
-| Environment variable | Meaning |
-|---|---|
-| `HITECHCLOUD_PAYCONNECT_URL` | Base URL (default `https://payconnect-api.hitechcloud.vn/v1`) |
-| `HITECHCLOUD_PAYCONNECT_KEY` | API key (pk_<base64url> (key id) + sk_<base64url> secret (shown once)) |
-| `HITECHCLOUD_PAYCONNECT_SECRET` | API secret used to sign requests (never sent over the wire) |
-
-Every option can also be passed to the client constructor. Requests time out after 30 s. `429` responses are retried for every method and `502`/`503`/`504` or network errors only for idempotent requests (GET, or calls marked idempotent), up to 3 times, honouring `Retry-After` and otherwise using exponential backoff with jitter; a requested wait longer than 30 s is returned as an error instead.
-
-**Request signing.** Each attempt sends a fresh timestamp and a random 32-character hex nonce; the signature is lower-case hex HMAC-SHA256, keyed with your secret, of `METHOD\nTARGET\nTIMESTAMP\nNONCE\nBODY_SHA256`, where TARGET is the request path including `/v1` plus `?query` when present and BODY_SHA256 is the hex SHA-256 of the exact body bytes. The server allows ±5 minutes of clock skew and rejects reused nonces.
-
-> Optional IP allow-list per key (empty = any IP); checked BEFORE the signature → 403 source_not_allowed. Errors: 401 unknown_key | stale_timestamp | bad_nonce | bad_signature | replayed_nonce; 429 rate_limited.
 
 ## Install
 
@@ -100,6 +96,20 @@ final result = await client.transactions.listTransactions();
 
 Every language folder ([`typescript/`](typescript/), [`python/`](python/), [`go/`](go/), [`php/`](php/), [`java/`](java/), [`csharp/`](csharp/), [`ruby/`](ruby/), [`rust/`](rust/), [`kotlin/`](kotlin/), [`swift/`](swift/), [`dart/`](dart/)) has its own README, an example and tests.
 
+## Configuration
+
+| Environment variable | Meaning |
+|---|---|
+| `HITECHCLOUD_PAYCONNECT_URL` | Base URL (default `https://payconnect-api.hitechcloud.vn/v1`) |
+| `HITECHCLOUD_PAYCONNECT_KEY` | API key: key ID `pk_…`; the secret `sk_…` is shown once |
+| `HITECHCLOUD_PAYCONNECT_SECRET` | API secret used to sign requests (never sent over the wire) |
+
+Every option can also be passed to the client constructor. Requests time out after 30 s. `429` responses are retried for every method and `502`/`503`/`504` or network errors only for idempotent requests (GET, or calls marked idempotent), up to 3 times, honouring `Retry-After` and otherwise using exponential backoff with jitter; a requested wait longer than 30 s is returned as an error instead.
+
+**Request signing.** Each attempt sends a fresh timestamp and a random 32-character hex nonce; the signature is lower-case hex HMAC-SHA256, keyed with your secret, of `METHOD\nTARGET\nTIMESTAMP\nNONCE\nBODY_SHA256`, where TARGET is the request path including `/v1` plus `?query` when present and BODY_SHA256 is the hex SHA-256 of the exact body bytes. The server allows ±5 minutes of clock skew and rejects reused nonces.
+
+> The IP allow-list of a key is optional (empty means any address) and is checked before the signature (`403 source_not_allowed`). Other errors: `401` with `unknown_key`, `stale_timestamp`, `bad_nonce`, `bad_signature` or `replayed_nonce`, and `429 rate_limited`.
+
 ## Endpoints
 
 | Group | Method | Path | Description |
@@ -123,6 +133,7 @@ Events: `order.paid`, `order.partial`, `order.overpaid`, `transaction.review`, `
 ## Errors
 
 HTTP errors raise typed errors carrying `status`, the machine-readable `code` from the response body, `message`, `body` and headers: authentication (401), permission denied (403), not found (404), conflict (409), validation (400/422), rate limit (429, with `retryAfter`) and server errors (5xx). Network failures and timeouts raise a network error. The service returns errors as `{"ok":false,"error":"<code>"}`.
+
 ## Limits
 
 Default plan: 60 API requests/min per key (ceiling 1200), 1,000 orders/month, 2 keys, 2 webhooks, 2 receiving accounts. Edge: 10 req/s per IP (burst 20). Request body ≤ 64,000 bytes.
@@ -138,3 +149,7 @@ The SDKs are generated by `hitechcloud-sdk-generator` from [`sdk-manifest.json`]
 ## License
 
 [MIT](LICENSE)
+
+## Project documents
+
+[License](LICENSE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)
